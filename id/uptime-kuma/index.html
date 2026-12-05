@@ -7,7 +7,7 @@
 <title>Cara install Uptime Kuma pakai Docker Compose (VPS Ubuntu) · SiapPasang</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
 pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
 blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
-table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
 nav a{margin-right:1rem}</style></head><body>
 <nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/id/pengungkapan-afiliasi/">Pengungkapan</a></nav>
 <p>🌐 Baca dalam <a href="/siap-pasang-guides/ms/uptime-kuma/" hreflang="ms" lang="ms">Bahasa Melayu</a> · <a href="/siap-pasang-guides/id/">← Semua panduan (Bahasa Indonesia)</a></p>
@@ -44,7 +44,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- VpsBox tool="uptime-kuma" lang="id" -->
 <blockquote>
 <p><strong>📦 Ukuran VPS disarankan untuk Uptime Kuma</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -67,7 +67,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>10 GB+</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Ukuran di atas adalah rekomendasi kami untuk setup kecil (puluhan monitor) — dokumentasi resmi tidak menetapkan kebutuhan RAM/CPU khusus. Uptime Kuma jauh lebih ringan dibanding Immich atau Dify. Tambah RAM jika Anda punya banyak monitor dengan interval pendek, atau jika VPS yang sama juga menjalankan aplikasi lain. Ukuran database bertambah sesuai jumlah monitor dan lama riwayat yang disimpan.</em></p>
 <p>Pilihan penyedia (tautan resmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
 <p>Harga bisa berubah — cek harga terbaru di situs resmi. <strong>Atau pakai VPS apa saja / PC sendiri.</strong></p>
@@ -189,7 +189,7 @@ sudo docker compose up -d
 </code></pre>
 <p>Simpan file <code>.tar.gz</code> tersebut di tempat lain (komputer Anda, server lain, atau cloud storage). Jika Anda memilih MariaDB eksternal, backup juga database tersebut secara terpisah.</p>
 <h2 id="9-error-umum">9. Error umum</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -234,7 +234,7 @@ sudo docker compose up -d
 <td>Pakai <code>sudo</code>, atau jalankan langkah <code>usermod</code> di Bagian 4 lalu login ulang</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Cek siapa yang memakai port 3001:</strong></p>
 <pre><code class="language-bash">sudo ss -tulpn | grep -E ':3001 '
 </code></pre>
