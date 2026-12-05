@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Como instalar o Immich (alternativa auto-hospedada ao Google Fotos) com Docker Compose em um VPS Ubuntu: Docker, arquivo .env, conta de administrador, aplicativo móvel, backup, atualizações e erros comuns.">
+<link rel="canonical" href="https://kaneberry.github.io/siap-pasang-guides/pt-br/immich/">
+<link rel="alternate" hreflang="pt-BR" href="https://kaneberry.github.io/siap-pasang-guides/pt-br/immich/">
+<link rel="alternate" hreflang="ms" href="https://kaneberry.github.io/siap-pasang-guides/ms/immich/">
+<link rel="alternate" hreflang="id" href="https://kaneberry.github.io/siap-pasang-guides/id/immich/">
+<link rel="alternate" hreflang="x-default" href="https://kaneberry.github.io/siap-pasang-guides/">
+<title>Como instalar o Immich com Docker Compose em um VPS Ubuntu</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
+pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
+blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+td code,th code{white-space:nowrap}
+nav a{margin-right:1rem}</style></head><body>
+<nav><a href="/siap-pasang-guides/">Início</a> · <a href="/siap-pasang-guides/ms/">Malaio</a> · <a href="/siap-pasang-guides/id/">Indonésio</a></nav>
+<p>🌐 Leia em: <a href="/siap-pasang-guides/ms/immich/" hreflang="ms" lang="ms">malaio</a> · <a href="/siap-pasang-guides/id/immich/" hreflang="id" lang="id">indonésio</a></p>
+<blockquote>
+<p>Os passos abaixo seguem a documentação oficial do Immich (lida em 4 de dezembro de 2026). Confira no seu VPS antes de usar em produção.</p>
+</blockquote>
+<h1 id="como-instalar-o-immich-com-docker-compose">Como instalar o Immich com Docker Compose</h1>
+<h2 id="1-o-que-e-o-immich">1. O que é o Immich?</h2>
+<p>O Immich é um <strong>aplicativo de fotos e vídeos auto-hospedado</strong> — uma alternativa ao Google Fotos ou ao iCloud Fotos que roda no seu próprio servidor. O aplicativo móvel (Android e iOS) pode <strong>enviar as fotos automaticamente</strong> para o servidor, e a interface web permite ver a linha do tempo, álbuns, mapa, álbuns compartilhados e buscar fotos por rosto ou pelo conteúdo da imagem (o aprendizado de máquina roda no seu servidor).</p>
+<p>Indicado para: famílias ou pessoas que querem guardar as próprias fotos sem depender de armazenamento em nuvem pago, e para quem quer controle total sobre os dados pessoais.</p>
+<ul>
+<li>Repositório oficial: <a href="https://github.com/immich-app/immich">https://github.com/immich-app/immich</a></li>
+<li>Documentação oficial: <a href="https://docs.immich.app/install/docker-compose">https://docs.immich.app/install/docker-compose</a></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Antes de começar, com clareza:</strong> o Immich é mais pesado do que a maioria das ferramentas auto-hospedadas — o mínimo oficial é <strong>6 GB de RAM</strong>. O fator que mais cresce é o <strong>armazenamento</strong>: a biblioteca de fotos aumenta todos os anos, e as miniaturas e os vídeos transcodificados acrescentam cerca de 10–20% a mais. O Immich <strong>não substitui um backup</strong> — você ainda precisa de uma cópia em outro lugar (veja a seção 8).</p>
+</blockquote>
+<h2 id="2-pre-requisitos">2. Pré-requisitos</h2>
+<ul>
+<li>Um VPS com <strong>Ubuntu 24.04 ou 22.04</strong> (64 bits) e acesso <code>sudo</code>. Outras versões LTS recentes também servem, desde que você instale o Docker Engine oficial. A documentação oficial recomenda <strong>Linux</strong>; Windows e macOS não são indicados para o servidor.</li>
+<li>Mínimo oficial: <strong>6 GB de RAM e 2 núcleos de CPU</strong> (recomendado: 8 GB e 4 núcleos). Em um servidor com só 4 GB, a documentação oficial aceita rodar o Immich <strong>com o aprendizado de máquina desativado</strong>.</li>
+<li>CPU <code>amd64</code> ou <code>arm64</code>. No <code>amd64</code>, o contêiner de aprendizado de máquina do Immich v3 precisa do nível <strong>x86-64-v2</strong> (a maioria das CPUs desde cerca de 2012). Em uma máquina virtual, escolha uma microarquitetura compatível.</li>
+<li><strong>Docker Engine</strong> com o <strong>plugin Docker Compose</strong> — o comando é <code>docker compose</code>, <strong>não</strong> <code>docker-compose</code> (instalação na seção 4).</li>
+<li>Espaço em disco suficiente para todas as suas fotos e vídeos, em um sistema de arquivos Unix (por exemplo, EXT4). O banco de dados deve ficar em um <strong>disco local</strong> (de preferência SSD).</li>
+<li>As ferramentas <code>wget</code> e o básico de SSH: conseguir entrar com <code>ssh usuario@IP_DO_SERVIDOR</code>.</li>
+<li>A porta <strong>2283</strong> aberta no firewall do provedor do VPS — <strong>ou</strong> um túnel SSH (veja <a href="#acesso-particular-com-tunel-ssh">Acesso particular com túnel SSH</a>), que é mais seguro.</li>
+</ul>
+<h2 id="3-tamanho-de-vps-sugerido">3. 📦 Tamanho de VPS sugerido</h2>
+<!-- VpsBox tool="immich" lang="pt-BR" -->
+<blockquote>
+<p><strong>📦 Tamanho de VPS sugerido para o Immich</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RAM</th>
+<th>vCPU</th>
+<th>Disco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mais confortável (recomendação oficial)</td>
+<td>8 GB</td>
+<td>4</td>
+<td>100 GB ou mais (conforme o tamanho da biblioteca)</td>
+</tr>
+<tr>
+<td>Mínimo (oficial)</td>
+<td>6 GB</td>
+<td>2</td>
+<td>40 GB ou mais</td>
+</tr>
+</tbody>
+</table>
+<p><em>A RAM e a vCPU vêm dos requisitos oficiais do Immich (mínimo de 6 GB / 2 núcleos, recomendado 8 GB / 4 núcleos). O tamanho do disco é a nossa sugestão: some o total das suas fotos e vídeos, acrescente 10–20% para miniaturas e transcodificação, mais alguns GB para o banco de dados (em geral 1–3 GB) e para o sistema. Em bibliotecas grandes, considere um volume extra para o <code>UPLOAD_LOCATION</code> — mas mantenha o banco de dados no disco local.</em></p>
+<p>Opções de provedor (links oficiais, sem parâmetros de afiliado): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
+<p>Os preços mudam — confira o valor atual no site oficial. <strong>Ou use qualquer VPS / um computador próprio.</strong></p>
+</blockquote>
+<!-- /VpsBox -->
+
+<h2 id="4-instalar-o-docker">4. Instalar o Docker</h2>
+<p>Entre no VPS e atualize o sistema:</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+</code></pre>
+<p>Instale o Docker Engine e o plugin Docker Compose com o script oficial do Docker:</p>
+<pre><code class="language-bash">curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+</code></pre>
+<blockquote>
+<p>Prefere o caminho manual (repositório apt)? Siga o guia oficial: <a href="https://docs.docker.com/engine/install/ubuntu/">https://docs.docker.com/engine/install/ubuntu/</a></p>
+<p>⚠️ <strong>Não use os pacotes <code>docker.io</code> ou <code>docker-compose</code> do repositório do Ubuntu.</strong> A documentação oficial do Immich aponta que esses pacotes geram erros como <code>unknown shorthand flag: 'd' in -d</code>. Use o Docker Engine oficial, como acima.</p>
+</blockquote>
+<p><strong>Confira a instalação:</strong></p>
+<pre><code class="language-bash">docker --version
+docker compose version
+sudo docker run hello-world
+</code></pre>
+<p>Se aparecer a mensagem <code>Hello from Docker!</code> e o <code>docker compose version</code> mostrar um número de versão, o Docker está pronto. O Immich precisa do Docker Engine 25 ou mais recente (versões antigas falham no <code>start_interval</code> do arquivo Compose).</p>
+<p><strong>(Opcional) Usar o Docker sem <code>sudo</code>:</strong></p>
+<pre><code class="language-bash">sudo usermod -aG docker ${USER}
+exec sg docker newgrp
+groups   # confira se &quot;docker&quot; aparece na lista
+</code></pre>
+<h2 id="5-instalar-o-immich">5. Instalar o Immich</h2>
+<h3 id="51-criar-a-pasta-do-projeto">5.1 Criar a pasta do projeto</h3>
+<pre><code class="language-bash">mkdir ./immich-app
+cd ./immich-app
+</code></pre>
+<p>Todos os arquivos do Immich (<code>docker-compose.yml</code>, <code>.env</code> e, por padrão, as pastas de fotos e do banco de dados) ficarão nesta pasta.</p>
+<h3 id="52-baixar-o-docker-composeyml-e-o-env">5.2 Baixar o <code>docker-compose.yml</code> e o <code>.env</code></h3>
+<p>Estes comandos oficiais baixam os arquivos da <strong>versão mais recente publicada</strong> do Immich no GitHub — não use o arquivo Compose do ramo <code>main</code>, que pode não bater com a versão lançada:</p>
+<pre><code class="language-bash">wget -O docker-compose.yml https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
+wget -O .env https://github.com/immich-app/immich/releases/latest/download/example.env
+</code></pre>
+<p>Quando este rascunho foi escrito (4 de dezembro de 2026), a versão mais recente era a <strong>v3.4.2</strong> (publicada em 18 de novembro de 2026).</p>
+<blockquote>
+<p>📝 Vai baixar pelo navegador? Lembre de <strong>renomear</strong> o <code>example.env</code> para <code>.env</code>.</p>
+</blockquote>
+<h3 id="53-preencher-o-arquivo-env">5.3 Preencher o arquivo <code>.env</code></h3>
+<p>Gere uma senha aleatória para o banco de dados (apenas letras e números):</p>
+<pre><code class="language-bash">openssl rand -hex 24
+</code></pre>
+<p>Copie o resultado e abra o <code>.env</code>:</p>
+<pre><code class="language-bash">nano .env
+</code></pre>
+<p>Ajuste as linhas abaixo:</p>
+<pre><code class="language-bash"># Pasta das fotos e vídeos enviados — precisa ter espaço em disco suficiente
+UPLOAD_LOCATION=./library
+
+# Pasta dos arquivos do banco de dados — só disco local (NÃO use compartilhamento de rede)
+DB_DATA_LOCATION=./postgres
+
+# Tire o # e defina o fuso horário (horário de Brasília; ajuste se estiver em outro fuso)
+TZ=America/Sao_Paulo
+
+# Versão do Immich (v3 = acompanha sempre a v3 mais recente)
+IMMICH_VERSION=v3
+
+# Troque &quot;postgres&quot; pelo resultado do openssl (somente A-Za-z0-9)
+DB_PASSWORD=cole-aqui-o-resultado-do-openssl
+</code></pre>
+<p>Salve (<code>Ctrl+O</code>, <code>Enter</code>, <code>Ctrl+X</code>) e restrinja as permissões do arquivo:</p>
+<pre><code class="language-bash">chmod 600 .env
+</code></pre>
+<blockquote>
+<p>📌 <strong><code>IMMICH_VERSION</code>:</strong> o valor padrão <code>v3</code> acompanha a v3 mais recente cada vez que você baixar as imagens. Quer controle total? Fixe uma versão específica, por exemplo <code>IMMICH_VERSION=v3.4.2</code> — mas aí você mesmo precisa atualizar esse valor a cada atualização.</p>
+<p>Outros fusos comuns no Brasil: <code>America/Manaus</code>, <code>America/Fortaleza</code>, <code>America/Recife</code>, <code>America/Cuiaba</code>, <code>America/Noronha</code>. O identificador oficial é sem acento (<code>Sao_Paulo</code>, não <code>São_Paulo</code>).</p>
+</blockquote>
+<h3 id="54-iniciar-o-immich">5.4 Iniciar o Immich</h3>
+<pre><code class="language-bash">sudo docker compose up -d
+</code></pre>
+<p>Na primeira vez, baixar as imagens leva alguns minutos. Quatro contêineres sobem juntos:</p>
+<ul>
+<li><strong><code>immich_server</code></strong> — aplicativo web e API (porta <strong>2283</strong>)</li>
+<li><strong><code>immich_machine_learning</code></strong> — busca inteligente e reconhecimento de rostos</li>
+<li><strong><code>immich_postgres</code></strong> — banco de dados (PostgreSQL com a extensão VectorChord)</li>
+<li><strong><code>immich_redis</code></strong> — fila de tarefas (imagem Valkey)</li>
+</ul>
+<p><strong>O que importa lembrar:</strong></p>
+<ul>
+<li>As fotos ficam na pasta <code>UPLOAD_LOCATION</code> (padrão <code>./library</code>), e o banco de dados em <code>DB_DATA_LOCATION</code> (padrão <code>./postgres</code>). <strong>Não apague</strong> essas duas pastas.</li>
+<li>Para parar todos os contêineres: <code>sudo docker compose down</code> (os dados continuam no disco).</li>
+</ul>
+<h2 id="6-arquivo-env-e-seguranca">6. Arquivo <code>.env</code> e segurança</h2>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Função</th>
+<th>Valor seguro / exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UPLOAD_LOCATION</code></td>
+<td>Pasta de fotos e vídeos, miniaturas e backups automáticos do banco</td>
+<td><code>./library</code> ou um disco maior, por exemplo <code>/mnt/fotos</code></td>
+</tr>
+<tr>
+<td><code>DB_DATA_LOCATION</code></td>
+<td>Pasta dos arquivos do PostgreSQL</td>
+<td><code>./postgres</code> — disco local (SSD), não NFS/SMB</td>
+</tr>
+<tr>
+<td><code>DB_PASSWORD</code></td>
+<td>Senha do PostgreSQL</td>
+<td>Resultado de <code>openssl rand -hex 24</code> (somente A-Za-z0-9)</td>
+</tr>
+<tr>
+<td><code>TZ</code></td>
+<td>Fuso horário do servidor</td>
+<td><code>America/Sao_Paulo</code></td>
+</tr>
+<tr>
+<td><code>IMMICH_VERSION</code></td>
+<td>Etiqueta da imagem do Immich</td>
+<td><code>v3</code> ou uma versão fixa, por exemplo <code>v3.4.2</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regras de segurança:</strong></p>
+<ul>
+<li><strong>Não envie</strong> o <code>.env</code> para o GitHub. Use <code>chmod 600 .env</code> para que só o dono do arquivo possa lê-lo.</li>
+<li>No <code>docker-compose.yml</code> oficial, o PostgreSQL não é publicado na internet — <strong>não acrescente</strong> portas do banco de dados nem do Redis.</li>
+<li><code>http://IP_DO_SERVIDOR:2283</code> é HTTP comum (sem criptografia). Abrir a porta 2283 na internet sem HTTPS é <strong>arriscado</strong> — a senha e as fotos pessoais trafegam sem proteção. Use um túnel SSH no começo e prepare o HTTPS antes de usar o aplicativo móvel fora de casa (veja a seção 10).</li>
+<li>As portas publicadas pelo Docker em geral <strong>passam por cima das regras do ufw</strong>. Não presuma que o ufw sozinho protege a porta 2283 — confira também o firewall no painel do VPS.</li>
+</ul>
+<h2 id="7-verificar-e-criar-a-conta-de-administrador">7. Verificar e criar a conta de administrador</h2>
+<pre><code class="language-bash">sudo docker compose ps
+</code></pre>
+<p>✅ Os quatro contêineres devem aparecer como <strong><code>Up</code></strong> — o <code>immich_server</code> passa a <strong><code>healthy</code></strong> depois de alguns instantes.</p>
+<p>Se algum contêiner ficar reiniciando, veja os registros:</p>
+<pre><code class="language-bash">sudo docker compose logs -f immich-server
+sudo docker compose logs -f immich-machine-learning
+</code></pre>
+<p>Abra o navegador em:</p>
+<p><strong><code>http://IP_DO_SERVIDOR:2283</code></strong></p>
+<p>✅ <strong>O que você deve ver:</strong> a tela inicial do Immich. Clique em <strong>Primeiros passos</strong> e preencha o formulário <strong>Registro de Administrador</strong> (e-mail, senha, confirmação da senha e nome); depois clique em <strong>Registrar</strong>. Em seguida, entre com esse e-mail e essa senha na tela <strong>Entrar</strong> (botão <strong>Iniciar sessão</strong>) e conclua as etapas iniciais, onde você pode escolher o idioma <strong>Português (Brasil)</strong>. <strong>A primeira pessoa que se cadastrar vira administradora.</strong></p>
+<blockquote>
+<p>⚠️ Cadastre a conta de administrador <strong>assim que</strong> o Immich subir. Enquanto não houver um administrador, qualquer pessoa que alcançar o servidor pode se cadastrar primeiro e assumir o controle. O túnel SSH (abaixo) evita esse risco.</p>
+</blockquote>
+<h3 id="acesso-particular-com-tunel-ssh">Acesso particular com túnel SSH</h3>
+<p>Não quer abrir a porta 2283 na internet? No <code>docker-compose.yml</code>, no serviço <code>immich-server</code>, altere a linha da porta:</p>
+<pre><code class="language-yaml">    ports:
+      - '127.0.0.1:2283:2283'
+</code></pre>
+<p>Depois recarregue:</p>
+<pre><code class="language-bash">sudo docker compose down
+sudo docker compose up -d
+</code></pre>
+<p>No seu computador (em outro terminal):</p>
+<pre><code class="language-bash">ssh -L 2283:localhost:2283 usuario@IP_DO_SERVIDOR
+</code></pre>
+<p>Abra <code>http://localhost:2283</code> no seu computador. Só você (pelo SSH) consegue acessar o Immich.</p>
+<blockquote>
+<p>📝 Prender a porta em <code>127.0.0.1</code> é uma dica nossa (formato padrão de porta do Docker Compose), não um passo da documentação oficial do Immich. O aplicativo móvel não usa esse túnel de fora de casa — para isso, prepare o HTTPS (seção 10). Lembre de repetir essa alteração se você baixar um <code>docker-compose.yml</code> novo.</p>
+</blockquote>
+<h2 id="8-depois-da-instalacao">8. Depois da instalação</h2>
+<p>Resumo dos passos de <a href="https://docs.immich.app/install/post-install">Documentação do Immich — após a instalação</a>:</p>
+<ol>
+<li><strong>Outras contas (opcional):</strong> em <strong>Usuários › Criar usuário</strong> (menu lateral da área de administração) você cria contas para a família.</li>
+<li><strong>Modelo de armazenamento (opcional):</strong> em <strong>Configurações › Modelo de Armazenamento</strong> você define como as pastas e os nomes dos arquivos ficam no disco (padrão: <code>Ano/Ano-Mês-Dia/NomeDoArquivo</code>). Ajuste isso no começo, antes de enviar muitas fotos.</li>
+<li><strong>Aplicativo móvel:</strong> baixe o Immich na Google Play, na App Store, no F-Droid ou nas versões do GitHub. Entre com o endereço do servidor, por exemplo <code>http://IP_DO_SERVIDOR:2283</code> (ou o seu endereço HTTPS).</li>
+<li><strong>Backup das fotos do celular:</strong> no aplicativo, toque no ícone de nuvem, escolha os álbuns e ative o backup.</li>
+</ol>
+<h3 id="backup-do-servidor-obrigatorio">Backup do servidor (obrigatório)</h3>
+<p>A documentação oficial recomenda a estratégia <strong>3-2-1</strong>: pelo menos três cópias, em dois tipos de mídia, com uma cópia em outro lugar.</p>
+<ul>
+<li>O Immich <strong>faz um backup automático do banco de dados</strong> em <code>UPLOAD_LOCATION/backups</code> (padrão: todos os dias às 02:00, guardando as 14 cópias mais recentes). A configuração fica em <strong>Configurações › Configurações de backup</strong>.</li>
+<li>Esse backup do banco <strong>não contém fotos nem vídeos</strong> — só os metadados. Você precisa copiar <strong>a pasta inteira <code>UPLOAD_LOCATION</code></strong> para outro lugar (outro disco, outro servidor ou um armazenamento em nuvem) com a ferramenta de backup que você já usa.</li>
+<li>Para detalhes e para restaurar, siga o guia oficial: <a href="https://docs.immich.app/administration/backup-and-restore/">Documentação do Immich — backup e restauração</a>.</li>
+</ul>
+<h2 id="9-erros-comuns">9. Erros comuns</h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa comum</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unknown shorthand flag: 'd' in -d</code> ou <code>open: permission denied</code></td>
+<td>Pacote Docker da distribuição (<code>docker.io</code>)</td>
+<td>Instale o Docker Engine oficial (seção 4), inclusive removendo pacotes antigos</td>
+</tr>
+<tr>
+<td><code>'name' does not match any of the regexes: '^x-'</code></td>
+<td>Uso do <code>docker-compose</code> (versão antiga)</td>
+<td>Use <code>docker compose</code> (com espaço), do Docker Engine oficial</td>
+</tr>
+<tr>
+<td><code>can't set healthcheck.start_interval as feature require Docker Engine v25 or later</code></td>
+<td>Docker Engine anterior à v25</td>
+<td>Atualize o Docker; ou, como diz a documentação oficial, comente a linha <code>start_interval</code> na seção <code>database</code> do <code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td><code>bind: address already in use</code> (porta 2283)</td>
+<td>Outro serviço já usa a porta 2283</td>
+<td>Troque a porta publicada no servidor, por exemplo <code>'2284:2283'</code>, e abra <code>http://IP_DO_SERVIDOR:2284</code></td>
+</tr>
+<tr>
+<td>Contêiner reinicia o tempo todo / <code>Killed</code> / envio muito lento</td>
+<td>RAM insuficiente (memória esgotada)</td>
+<td>Garanta no mínimo 6 GB de RAM; 8 GB é o recomendado</td>
+</tr>
+<tr>
+<td><code>immich_machine_learning</code> não sobe em um servidor <code>amd64</code> antigo</td>
+<td>A CPU não oferece x86-64-v2</td>
+<td>Escolha um VPS ou um tipo de CPU mais recente (veja <a href="https://docs.immich.app/install/requirements">Requisitos</a>)</td>
+</tr>
+<tr>
+<td>Erro no PostgreSQL / banco de dados corrompido</td>
+<td><code>DB_DATA_LOCATION</code> em compartilhamento de rede ou em sistema de arquivos NTFS/FAT</td>
+<td>Coloque o <code>DB_DATA_LOCATION</code> em disco local com sistema de arquivos Unix (EXT4, por exemplo)</td>
+</tr>
+<tr>
+<td>Não abre <code>http://IP_DO_SERVIDOR:2283</code></td>
+<td>A porta ainda não foi liberada no firewall do VPS, ou a porta está presa em <code>127.0.0.1</code></td>
+<td>Abra a porta 2283 no painel do VPS, ou use o túnel SSH</td>
+</tr>
+<tr>
+<td>O aplicativo móvel não consegue conectar</td>
+<td>URL incompleta (falta <code>:2283</code> / <code>http</code> versus <code>https</code>)</td>
+<td>Informe a URL completa; se houver um proxy reverso, garanta que <code>/.well-known/immich</code> chegue ao Immich</td>
+</tr>
+<tr>
+<td><code>permission denied ... /var/run/docker.sock</code></td>
+<td>O usuário não está no grupo <code>docker</code></td>
+<td>Use <code>sudo</code>, ou execute o <code>usermod</code> da seção 4 e entre de novo na sessão</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ver quem está usando a porta 2283:</strong></p>
+<pre><code class="language-bash">sudo ss -tulpn | grep -E ':2283 '
+</code></pre>
+<p>Outras respostas: <a href="https://docs.immich.app/FAQ/">Documentação do Immich — perguntas frequentes</a>.</p>
+<h2 id="10-proximos-passos-opcional">10. Próximos passos (opcional)</h2>
+<p><strong>HTTPS:</strong> não deixe o Immich exposto só em HTTP comum, principalmente se o aplicativo móvel for enviar fotos de fora de casa. Coloque o Immich atrás de um proxy reverso (por exemplo Nginx, Caddy ou Traefik) com certificado TLS e o seu próprio domínio. Siga os requisitos oficiais: <a href="https://docs.immich.app/administration/reverse-proxy/">Documentação do Immich — proxy reverso</a>. Pontos importantes dessa documentação:</p>
+<ul>
+<li>O Immich precisa ser servido na <strong>raiz de um (sub)domínio</strong>, por exemplo <code>https://fotos.exemplo.com</code> — <strong>não</strong> em um subcaminho como <code>/immich</code>.</li>
+<li>O proxy deve encaminhar os cabeçalhos <code>Host</code>, <code>X-Real-IP</code>, <code>X-Forwarded-Proto</code> e <code>X-Forwarded-For</code> e permitir <strong>envios de arquivos grandes</strong>.</li>
+</ul>
+<p>Exemplo oficial resumido com Caddy (o Caddy emite o certificado sozinho). Primeiro prenda a porta 2283 em <code>127.0.0.1</code>, como na seção 7, e use um bloco deste tipo:</p>
+<pre><code class="language-caddy">fotos.exemplo.com {
+    reverse_proxy http://127.0.0.1:2283
+}
+</code></pre>
+<p>Troque <code>fotos.exemplo.com</code> pelo seu domínio, com um registro DNS do tipo A apontando para o IP do VPS.</p>
+<p><strong>Mudar as configurações:</strong> edite o <code>.env</code> e depois:</p>
+<pre><code class="language-bash">sudo docker compose up -d
+</code></pre>
+<p><strong>Atualizar o Immich</strong> (siga <a href="https://docs.immich.app/install/upgrading">Documentação do Immich — atualização</a>):</p>
+<ol>
+<li><strong>Leia as notas da versão</strong> em <a href="https://github.com/immich-app/immich/releases">https://github.com/immich-app/immich/releases</a> — sobretudo os avisos de mudanças incompatíveis.</li>
+<li><strong>Faça backup antes</strong> (seção 8).</li>
+<li>Em uma atualização de <strong>versão principal</strong>, atualize <strong>o aplicativo móvel primeiro</strong> — o servidor só é compatível com o aplicativo da mesma versão principal.</li>
+<li>Se você fixou a versão, altere o <code>IMMICH_VERSION</code> no <code>.env</code> (por exemplo, de <code>v3.4.2</code> para a versão de destino).</li>
+<li>Baixe as imagens novas e recarregue:</li>
+</ol>
+<pre><code class="language-bash">cd ~/immich-app
+sudo docker compose pull &amp;&amp; sudo docker compose up -d
+</code></pre>
+<ol start="6">
+<li>(Opcional) Limpe imagens antigas: <code>sudo docker image prune</code></li>
+</ol>
+<blockquote>
+<p>⚠️ O Immich <strong>não oferece suporte a downgrade</strong>, nem mesmo dentro da mesma versão menor. Por isso o backup antes de atualizar é essencial. Se as notas da versão pedirem um <code>docker-compose.yml</code> novo, baixe de novo o arquivo e reaplique as suas alterações — <strong>não substitua</strong> o seu arquivo <code>.env</code>.</p>
+</blockquote>
+<p><strong>Segurança básica:</strong> atualize o Ubuntu com frequência (<code>sudo apt upgrade</code>), use chave SSH (não senha) e acompanhe o espaço livre com <code>df -h</code> antes que o disco encha.</p>
+<h2 id="11-aviso-legal">11. ⚠️ Aviso legal</h2>
+<p>Este não é um guia oficial. Não há vínculo com o Immich, a FUTO ou qualquer provedor de VPS. Nomes e logotipos pertencem aos respectivos donos. Use por sua conta e risco e confira sempre a documentação oficial.</p>
+<p>Contato sobre este guia: <a href="mailto:im8298@gmail.com">im8298@gmail.com</a>.</p>
+<p><a href="/siap-pasang-guides/pt-br/aviso-legal/">Aviso legal completo</a>.</p>
+<h2 id="12-registro-de-versao">12. Registro de versão</h2>
+<p><code>Referência: Immich v3.4.2 (versão mais recente no GitHub em 4 de dez. de 2026) · Docker Engine + plugin Compose · Ubuntu 24.04 · Atualizado em 2026-12-04 · Idioma: pt-BR</code></p>
+<p><em>Fontes: <a href="https://docs.immich.app/install/docker-compose">Documentação do Immich — Docker Compose</a>, <a href="https://docs.immich.app/install/requirements">Documentação do Immich — requisitos</a>, <a href="https://docs.immich.app/install/post-install">Documentação do Immich — após a instalação</a>, <a href="https://docs.immich.app/install/upgrading">Documentação do Immich — atualização</a>, <a href="https://docs.immich.app/administration/backup-and-restore/">Documentação do Immich — backup e restauração</a>, <a href="https://docs.immich.app/administration/reverse-proxy/">Documentação do Immich — proxy reverso</a>, <a href="https://github.com/immich-app/immich">Immich GitHub</a>, <a href="https://docs.docker.com/engine/install/ubuntu/">Documentação do Docker — Ubuntu</a> (lidas em 2026-12-04).</em></p>
+<h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+<h3 id="quanta-ram-o-immich-precisa">Quanta RAM o Immich precisa?</h3>
+<p>No mínimo 6 GB de RAM, com 8 GB recomendados (veja a seção 3). Pouca RAM pode fazer os contêineres reiniciarem o tempo todo ou deixar o envio muito lento. Com 4 GB, a documentação oficial só recomenda o uso se o aprendizado de máquina estiver desativado.</p>
+<h3 id="posso-guardar-o-banco-do-immich-em-nfs-ou-compartilhamento-de-rede">Posso guardar o banco do Immich em NFS ou em um compartilhamento de rede?</h3>
+<p>Não. Coloque o <code>DB_DATA_LOCATION</code> em um disco local com sistema de arquivos Unix (por exemplo, EXT4). Compartilhamento de rede ou NTFS/FAT pode corromper o banco PostgreSQL.</p>
+<h3 id="o-backup-automatico-do-banco-ja-e-suficiente">O backup automático do banco já é suficiente?</h3>
+<p>Não. O backup automático só tem metadados, não as fotos e os vídeos. Você precisa copiar a pasta inteira <code>UPLOAD_LOCATION</code> para outro lugar — veja <a href="#backup-do-servidor-obrigatorio">Backup do servidor (obrigatório)</a>.</p>
+<h3 id="por-que-o-aplicativo-movel-nao-conecta">Por que o aplicativo móvel não conecta?</h3>
+<p>Confira a URL completa, inclusive a <code>:2283</code> e o <code>http</code> ou <code>https</code> certos. Para fazer backup fora de casa, prepare o HTTPS com um proxy reverso (seção 10).</p>
+<hr />
+<p>🌐 Leia em: <a href="/siap-pasang-guides/ms/immich/" hreflang="ms" lang="ms">malaio</a> · <a href="/siap-pasang-guides/id/immich/" hreflang="id" lang="id">indonésio</a></p>
+<p><a href="/siap-pasang-guides/pt-br/aviso-legal/">Aviso legal</a> · <a href="/siap-pasang-guides/pt-br/privacidade/">Privacidade</a></p>
+</body></html>
