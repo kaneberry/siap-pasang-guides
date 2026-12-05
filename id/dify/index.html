@@ -7,7 +7,7 @@
 <title>Cara install Dify pakai Docker Compose di VPS Ubuntu</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
 pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
 blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
-table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
 nav a{margin-right:1rem}</style></head><body>
 <nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/id/pengungkapan-afiliasi/">Pengungkapan</a></nav>
 <p>🌐 Baca dalam <a href="/siap-pasang-guides/ms/dify/" hreflang="ms" lang="ms">Bahasa Melayu</a> · <a href="/siap-pasang-guides/id/">← Semua panduan (Bahasa Indonesia)</a></p>
@@ -39,7 +39,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- VpsBox tool="dify" lang="id" -->
 <blockquote>
 <p><strong>📦 Ukuran VPS disarankan untuk Dify</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -62,7 +62,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>60 GB+</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>RAM 4 GiB dan CPU 2 core adalah syarat minimum di dokumentasi resmi Dify. Ukuran disk dan baris "lebih nyaman" adalah rekomendasi kami — Dify menjalankan banyak container sekaligus, dan basis pengetahuan (dokumen + vektor) akan terus membesar. Model lokal (Ollama) di server yang sama butuh RAM jauh lebih besar.</em></p>
 <p>Pilihan penyedia (tautan resmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
 <p>Harga bisa berubah — cek harga terbaru di situs resmi. <strong>Atau pakai VPS apa saja / PC sendiri.</strong></p>
@@ -145,7 +145,7 @@ cp .env.example .env
 <li>Untuk menghentikan semua container: <code>sudo docker compose down</code> (data tetap aman).</li>
 </ul>
 <h2 id="6-catatan-env-dan-keamanan">6. Catatan <code>.env</code> dan keamanan</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Variabel</th>
@@ -175,7 +175,7 @@ cp .env.example .env
 <td><code>443</code> (default)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Aturan keamanan:</strong></p>
 <ul>
 <li><strong>Jangan commit</strong> <code>.env</code> ke GitHub. <code>chmod 600 .env</code> supaya hanya pemilik yang bisa membaca.</li>
@@ -216,7 +216,7 @@ sudo docker compose up -d
 <p>📝 Cara mengikat ke <code>127.0.0.1</code> ini adalah tips kami (format port standar Docker Compose), bukan langkah di dokumentasi resmi Dify. Jika ada fitur yang tidak berfungsi lewat tunnel, kembalikan nilai awal dan pakai HTTPS.</p>
 </blockquote>
 <h2 id="8-error-umum">8. Error umum</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -276,7 +276,7 @@ sudo docker compose up -d
 <td>Perbarui <code>CONSOLE_API_URL</code>, <code>CONSOLE_WEB_URL</code>, <code>SERVICE_API_URL</code>, <code>APP_API_URL</code>, <code>APP_WEB_URL</code> di <code>.env</code>, lalu restart</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Cek siapa yang memakai port 80:</strong></p>
 <pre><code class="language-bash">sudo ss -tulpn | grep -E ':80 '
 </code></pre>
