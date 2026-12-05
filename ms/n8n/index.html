@@ -7,7 +7,7 @@
 <title>Cara pasang n8n guna Docker Compose (VPS Ubuntu) · SiapPasang</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
 pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
 blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
-table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
 nav a{margin-right:1rem}</style></head><body>
 <nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Pendedahan</a></nav>
 <p>🌐 Baca dalam <a href="/siap-pasang-guides/id/n8n/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/siap-pasang-guides/ms/">← Semua panduan (Bahasa Melayu)</a></p>
@@ -37,7 +37,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- VpsBox tool="n8n" lang="ms" -->
 <blockquote>
 <p><strong>📦 Saiz VPS disyorkan untuk n8n</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -60,7 +60,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>20 GB+</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Saiz di atas ialah cadangan kami untuk beban ringan–sederhana, bukan angka rasmi n8n. Aliran kerja berat (banyak data, kod, AI) perlukan lebih.</em></p>
 <p>Pilihan penyedia (pautan rasmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
 <p>Harga berubah — semak harga semasa di laman rasmi. <strong>Atau guna mana-mana VPS / PC sendiri.</strong></p>
@@ -93,7 +93,7 @@ groups   # pastikan &quot;docker&quot; ada dalam senarai
 <h2 id="5-pasang-n8n">5. Pasang n8n</h2>
 <h3 id="51-tetapkan-dns">5.1 Tetapkan DNS</h3>
 <p>Di panel domain anda, tambah rekod <strong>A</strong>:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Jenis</th>
@@ -108,7 +108,7 @@ groups   # pastikan &quot;docker&quot; ada dalam senarai
 <td><code>IP_SERVER_ANDA</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Tunggu beberapa minit. Semak dengan <code>ping n8n.contoh.com</code> — ia patut tunjuk IP server anda.</p>
 <h3 id="52-buka-firewall-ufw">5.2 Buka firewall (ufw)</h3>
 <pre><code class="language-bash">sudo ufw allow OpenSSH
@@ -227,7 +227,7 @@ volumes:
 <pre><code class="language-bash">sudo docker compose stop
 </code></pre>
 <h2 id="6-nota-env">6. Nota <code>.env</code></h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Pemboleh ubah</th>
@@ -257,7 +257,7 @@ volumes:
 <td>emel yang anda baca</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Peraturan keselamatan:</strong></p>
 <ul>
 <li><strong>Jangan commit</strong> <code>.env</code> ke GitHub. Tambah <code>.env</code> dalam <code>.gitignore</code>.</li>
@@ -293,7 +293,7 @@ ssh -L 5678:localhost:5678 user@IP_SERVER
 </code></pre>
 <p>Kemudian buka <code>http://localhost:5678</code> di komputer anda. Webhook dari luar <strong>tidak</strong> akan berfungsi dalam mod ini — ia untuk belajar/uji sahaja.</p>
 <h2 id="8-ralat-biasa">8. Ralat biasa</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Simptom</th>
@@ -343,7 +343,7 @@ ssh -L 5678:localhost:5678 user@IP_SERVER
 <td>Guna domain + HTTPS, atau terowong SSH ke <code>localhost</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Semak siapa guna port 80/443:</strong></p>
 <pre><code class="language-bash">sudo ss -tulpn | grep -E ':(80|443) '
 </code></pre>
