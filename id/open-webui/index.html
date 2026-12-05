@@ -7,7 +7,7 @@
 <title>Cara install Open WebUI pakai Docker Compose (VPS Ubuntu) · SiapPasang</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
 pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
 blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
-table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
 nav a{margin-right:1rem}</style></head><body>
 <nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/id/pengungkapan-afiliasi/">Pengungkapan</a></nav>
 <p>🌐 Baca dalam <a href="/siap-pasang-guides/ms/open-webui/" hreflang="ms" lang="ms">Bahasa Melayu</a> · <a href="/siap-pasang-guides/id/">← Semua panduan (Bahasa Indonesia)</a></p>
@@ -39,7 +39,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- VpsBox tool="open-webui" lang="id" -->
 <blockquote>
 <p><strong>📦 Ukuran VPS disarankan untuk Open WebUI</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Penggunaan</th>
@@ -68,7 +68,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>50 GB+</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Ukuran di atas adalah rekomendasi kami, bukan angka resmi Open WebUI. Dokumentasi resmi mencatat image <code>:slim</code> memakai sekitar 300 MiB RAM saat idle, tetapi itu bukan kebutuhan minimum. Model lokal (Ollama) butuh RAM kira-kira sebesar ukuran model + ruang lebih; GPU sangat membantu.</em></p>
 <p>Pilihan penyedia (tautan resmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
 <p>Harga bisa berubah — cek harga terbaru di situs resmi. <strong>Atau pakai VPS apa saja / PC sendiri.</strong></p>
@@ -77,7 +77,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- /VpsBox -->
 
 <p><strong><code>:main</code> atau <code>:slim</code>?</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Image</th>
@@ -107,7 +107,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>Open WebUI + Ollama dalam satu container (all-in-one)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="4-install-docker">4. Install Docker</h2>
 <p>Login ke VPS, lalu perbarui sistem:</p>
 <pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
@@ -200,7 +200,7 @@ sudo ufw status
 <pre><code class="language-bash">sudo docker compose stop
 </code></pre>
 <h2 id="6-catatan-env-dan-keamanan">6. Catatan <code>.env</code> dan keamanan</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Variabel</th>
@@ -220,7 +220,7 @@ sudo ufw status
 <td><code>http://IP_OLLAMA:11434</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Aturan keamanan:</strong></p>
 <ul>
 <li><strong>Jangan commit</strong> <code>.env</code> ke GitHub. Tambahkan <code>.env</code> ke <code>.gitignore</code>.</li>
@@ -286,7 +286,7 @@ sudo systemctl restart ollama
 </code></pre>
 <p>Atau atur URL langsung di <strong>Admin › Connections</strong>.</p>
 <h2 id="9-error-umum">9. Error umum</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Gejala</th>
@@ -341,7 +341,7 @@ sudo systemctl restart ollama
 <td>Pakai <code>docker compose</code> (dengan spasi, plugin v2)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Cek siapa yang memakai port 3000:</strong></p>
 <pre><code class="language-bash">sudo ss -tulpn | grep ':3000 '
 </code></pre>
