@@ -7,7 +7,7 @@
 <title>Cara pasang Dify guna Docker Compose (VPS Ubuntu) · SiapPasang</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
 pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
 blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
-table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
 nav a{margin-right:1rem}</style></head><body>
 <nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Pendedahan</a></nav>
 <p>🌐 Baca dalam <a href="/siap-pasang-guides/id/dify/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/siap-pasang-guides/ms/">← Semua panduan (Bahasa Melayu)</a></p>
@@ -39,7 +39,7 @@ nav a{margin-right:1rem}</style></head><body>
 <!-- VpsBox tool="dify" lang="ms" -->
 <blockquote>
 <p><strong>📦 Saiz VPS disyorkan untuk Dify</strong></p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -62,7 +62,7 @@ nav a{margin-right:1rem}</style></head><body>
 <td>60 GB+</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>RAM 4 GiB dan CPU 2 teras ialah keperluan minimum dalam docs rasmi Dify. Saiz disk dan baris "lebih selesa" ialah cadangan kami — Dify menjalankan banyak bekas serentak, dan pangkalan pengetahuan (dokumen + vektor) akan membesar dengan masa. Model tempatan (Ollama) pada server yang sama perlukan RAM jauh lebih besar.</em></p>
 <p>Pilihan penyedia (pautan rasmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
 <p>Harga berubah — semak harga semasa di laman rasmi. <strong>Atau guna mana-mana VPS / PC sendiri.</strong></p>
@@ -145,7 +145,7 @@ cp .env.example .env
 <li>Untuk hentikan semua bekas: <code>sudo docker compose down</code> (data kekal).</li>
 </ul>
 <h2 id="6-nota-env-dan-keselamatan">6. Nota <code>.env</code> dan keselamatan</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Pemboleh ubah</th>
@@ -175,7 +175,7 @@ cp .env.example .env
 <td><code>443</code> (lalai)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Peraturan keselamatan:</strong></p>
 <ul>
 <li><strong>Jangan commit</strong> <code>.env</code> ke GitHub. <code>chmod 600 .env</code> supaya hanya pemilik boleh baca.</li>
@@ -216,7 +216,7 @@ sudo docker compose up -d
 <p>📝 Cara ikat ke <code>127.0.0.1</code> ini ialah tip kami (format port standard Docker Compose), bukan langkah dalam docs rasmi Dify. Jika ada ciri yang tidak berfungsi melalui terowong, kembalikan nilai asal dan guna HTTPS.</p>
 </blockquote>
 <h2 id="8-ralat-biasa">8. Ralat biasa</h2>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Simptom</th>
@@ -276,7 +276,7 @@ sudo docker compose up -d
 <td>Kemas kini <code>CONSOLE_API_URL</code>, <code>CONSOLE_WEB_URL</code>, <code>SERVICE_API_URL</code>, <code>APP_API_URL</code>, <code>APP_WEB_URL</code> dalam <code>.env</code>, kemudian restart</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Semak siapa guna port 80:</strong></p>
 <pre><code class="language-bash">sudo ss -tulpn | grep -E ':80 '
 </code></pre>
