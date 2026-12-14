@@ -1,5 +1,15 @@
 # GitHub Pages (Jekyll) copies a root README.md onto the site as a static file.
 # Keep the default excludes, and do not publish README.md.
+#
+# preview/ is a hidden static site (no YAML front matter). Jekyll copies those
+# files verbatim and does not apply a layout. The defaults below only matter
+# if a file under preview/ is ever read as a page.
+defaults:
+  - scope:
+      path: "preview"
+    values:
+      layout: null
+      sitemap: false
 exclude:
   - Gemfile
   - Gemfile.lock

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MY Craft Studio Rimbayu | Kids' Craft Classes at Eco Sanctuary</title>
+  <meta name="description" content="Fun, hands-on craft classes for kids aged 3 to 12 at MY Craft Studio Rimbayu, Eco Sanctuary, Bandar Rimbayu. Book a free trial class on WhatsApp.">
+  <meta property="og:title" content="MY Craft Studio Rimbayu | Kids' Craft Classes at Eco Sanctuary">
+  <meta property="og:description" content="Fun, hands-on craft classes for kids aged 3 to 12. Book a free trial class on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kaneberry.github.io/siap-pasang-guides/preview/craft-studio/assets/img/hero-1200.webp">
+  <meta name="theme-color" content="#54BDAF">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" href="assets/fonts/BalooDa-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-800.webp" as="image" media="(max-width: 899px)">
+  <link rel="preload" href="assets/img/hero-1200.webp" as="image" media="(min-width: 900px)">
+  <!--
+    Preview draft for MY Craft Studio Rimbayu (Eco Sanctuary), MY Art Studio group.
+    Preview only: noindex above. WhatsApp/calls: 60108720627 (confirmed by Karven 30 Nov 2026).
+    Fees, hours and workshop dates are not confirmed, so the page says "Ask us on WhatsApp".
+  -->
+  <style>
+    @font-face { font-family: "BalooDa"; src: url("assets/fonts/BalooDa-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Roboto"; src: url("assets/fonts/Roboto-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+    :root {
+      --teal: #54BDAF;
+      --teal-deep: #36B5B0;
+      --teal-ink: #1f7f78;
+      --orange: #F79433;
+      --orange-dark: #e07f1c;
+      --yellow: #FCE86D;
+      --cream: #FFF4D1;
+      --cream-soft: #FFF9E8;
+      --peach: #FFE9D3;
+      --ink: #2C324C;
+      --ink-soft: #4A5464;
+      --white: #fff;
+      --wa: #25D366;
+      --display: "BalooDa", "Baloo 2", "Fredoka", "Arial Rounded MT Bold", sans-serif;
+      --body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --shadow: 0 14px 34px rgba(44, 50, 76, 0.12);
+      --wrap: 72rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--white);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    section[id] { scroll-margin-top: 5.5rem; }
+    .brand .outlet b { font-family: var(--display); }
+    .map-fallback { display: none; }
+    .pos-top { object-position: 50% 18% !important; }
+    .pos-mid { object-position: 50% 32% !important; }
+    .gal-grid figure { background: #fff; box-shadow: 0 6px 18px rgba(44,50,76,.08); }
+    a { color: var(--teal-ink); }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+    h1, h2, h3, .display { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: 0.005em; }
+
+    .wrap { width: min(var(--wrap), calc(100% - 2.25rem)); margin-inline: auto; }
+    .skip { position: absolute; left: .75rem; top: .75rem; transform: translateY(-160%); background: #fff; padding: .5rem .8rem; border-radius: .5rem; z-index: 50; }
+    .skip:focus { transform: none; }
+
+    /* ---------- header ---------- */
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(44,50,76,.08); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
+    .brand img { width: 6.8rem; height: auto; }
+    .brand .outlet { display: flex; flex-direction: column; line-height: 1; border-left: 2px solid #eee; padding-left: .7rem; }
+    .brand .outlet b { font-family: var(--display); font-size: 1.25rem; color: var(--teal-deep); }
+    .brand .outlet span { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-top: .2rem; }
+    .nav { display: none; gap: 1.6rem; }
+    .nav a { font-family: var(--display); font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .nav a:hover { color: var(--orange); }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      min-height: 3.25rem; padding: .8rem 1.6rem;
+      border-radius: 999px; border: 2px solid transparent;
+      font-family: var(--display); font-size: 1.3rem; line-height: 1.1;
+      text-decoration: none; cursor: pointer; text-align: center;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn svg { width: 1.35em; height: 1.35em; flex: none; }
+    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 10px 22px rgba(247,148,51,.35); }
+    .btn-orange:hover { background: var(--orange-dark); color: #fff; transform: translateY(-1px); }
+    .btn-white { background: #fff; color: var(--teal-ink); border-color: #fff; }
+    .btn-white:hover { background: var(--cream); }
+    .btn-outline { background: transparent; color: var(--teal-ink); border-color: var(--teal); }
+    .btn-outline:hover { background: var(--teal); color: #fff; }
+    .btn-sm { min-height: 2.75rem; padding: .55rem 1.15rem; font-size: 1.1rem; }
+    .header-cta { display: none; }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; background: linear-gradient(180deg, #FFF9E8 0%, #FFF4D1 100%); overflow: hidden; }
+    .hero-grid { display: flex; flex-direction: column; width: 100%; }
+    .hero-photo { position: relative; order: -1; }
+    .hero-copy { width: min(var(--wrap), calc(100% - 2.25rem)); margin-inline: auto; }
+    .hero-photo img:not(.hero-badge) { width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; object-position: 66% 36%; }
+    .hero-photo::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3.2rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23FFF9E8' d='M0 48c160-40 320-44 480-24s320 44 480 36 320-40 480-44v64H0z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+    }
+    .hero-badge {
+      position: absolute; right: .9rem; bottom: 2rem; width: 4.6rem; height: 4.6rem;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,.18));
+    }
+    .hero-copy { padding: .6rem 0 2rem; position: relative; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--teal); color: #fff;
+      font-family: var(--display); font-size: 1.05rem; line-height: 1;
+      padding: .5rem .95rem .45rem; border-radius: 999px; margin: 0 0 .7rem;
+    }
+    h1 { margin: 0; font-size: clamp(2.5rem, 10.5vw, 4.4rem); color: var(--ink); }
+    h1 .hl { color: var(--orange); }
+    .lede { margin: .9rem 0 0; font-size: 1.125rem; color: var(--ink-soft); max-width: 34rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.3rem; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .trust { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .trust li {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: #fff; border: 1.5px solid #f1e4b8; border-radius: 999px;
+      padding: .35rem .8rem; font-size: .9rem; font-weight: 600; color: var(--ink);
+    }
+    .trust svg { width: 1.05rem; height: 1.05rem; color: var(--teal-deep); flex: none; }
+
+    /* ---------- sections ---------- */
+    .section { padding: 3rem 0; position: relative; }
+    .section-head { text-align: center; max-width: 42rem; margin: 0 auto 1.8rem; }
+    .section h2 { margin: 0; font-size: clamp(2rem, 6.5vw, 3rem); color: var(--ink); }
+    .section h2 .hl { color: var(--orange); }
+    .section-head p { margin: .6rem 0 0; color: var(--ink-soft); }
+    .kicker { display: inline-block; font-family: var(--display); color: var(--teal-deep); font-size: 1.1rem; margin: 0 0 .3rem; }
+
+    /* benefits */
+    .benefits { background: #fff; }
+    .benefit-grid { display: grid; gap: 1rem; }
+    .benefit {
+      background: var(--cream-soft); border-radius: 1.4rem; padding: .7rem .7rem 1.1rem;
+      border: 2px solid #fbeec2; text-align: center;
+    }
+    .benefit img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1rem; margin-bottom: .8rem; }
+    .benefit h3 { margin: 0 0 .25rem; font-size: 1.45rem; color: var(--ink); }
+    .benefit p { margin: 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.45; }
+
+    /* programmes */
+    .programmes { background: linear-gradient(180deg, #ffffff 0%, #eefaf8 100%); }
+    .prog-grid { display: grid; gap: 1.4rem; }
+    .prog {
+      background: var(--teal); color: #fff; border-radius: 1.6rem; overflow: hidden;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      text-align: center;
+    }
+    .prog-media { position: relative; padding: 1rem 1rem 0; }
+    .prog-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1.1rem; }
+    .prog-body { padding: 1rem 1.2rem 1.4rem; display: flex; flex-direction: column; align-items: center; flex: 1; }
+    .prog h3 { margin: 0; font-size: 1.8rem; color: #fff; }
+    .pill {
+      display: inline-block; margin: .6rem 0 .8rem; background: #fff; color: var(--teal-ink);
+      font-family: var(--display); font-size: 1.05rem; line-height: 1; padding: .5rem 1rem .45rem; border-radius: 999px;
+    }
+    .prog p { margin: 0 0 1.1rem; color: #fff; font-size: 1rem; line-height: 1.5; }
+    .prog .btn { margin-top: auto; background: #fff; color: var(--teal-ink); }
+    .prog .btn:hover { background: var(--cream); }
+    .prog-note { text-align: center; margin: 1.3rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+
+    /* trial band */
+    .trial { background: var(--orange); color: #fff; overflow: hidden; }
+    .trial-grid { display: grid; gap: 1.2rem; align-items: center; }
+    .trial h2 { color: #fff; font-size: clamp(2.1rem, 7vw, 3.2rem); margin: 0; }
+    .trial p { margin: .7rem 0 1.2rem; font-size: 1.1rem; color: #fff; }
+    .trial .btn { background: #fff; color: #c96d10; box-shadow: 0 10px 22px rgba(120,60,0,.18); }
+    .trial .btn:hover { background: var(--cream); }
+    .trial-art { display: flex; justify-content: center; }
+    .trial-art img { width: min(20rem, 80%); }
+
+    /* gallery */
+    .gallery { background: #fff; }
+    .gal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+    .gal-grid figure { margin: 0; border-radius: 1rem; overflow: hidden; background: #f6f6f6; position: relative; }
+    .gal-grid img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+
+    .gal-grid figcaption {
+      position: absolute; left: .5rem; bottom: .5rem; background: rgba(255,255,255,.92); color: var(--ink);
+      font-family: var(--display); font-size: .95rem; padding: .25rem .65rem .2rem; border-radius: 999px;
+    }
+
+    /* steps */
+    .steps { background: var(--cream); }
+    .step-grid { display: grid; gap: 1rem; counter-reset: step; }
+    .step {
+      background: #fff; border-radius: 1.4rem; padding: 1.3rem 1.2rem 1.3rem; text-align: center;
+      box-shadow: 0 8px 22px rgba(44,50,76,.07); position: relative;
+    }
+    .step .n {
+      width: 3.2rem; height: 3.2rem; border-radius: 50%; margin: 0 auto .7rem;
+      display: grid; place-items: center; background: var(--teal); color: #fff;
+      font-family: var(--display); font-size: 1.7rem; line-height: 1;
+    }
+    .step:nth-child(2) .n { background: var(--orange); }
+    .step:nth-child(3) .n { background: #F6C445; color: var(--ink); }
+    .step h3 { margin: 0 0 .3rem; font-size: 1.5rem; }
+    .step p { margin: 0; color: var(--ink-soft); font-size: .98rem; }
+    .steps-cta { text-align: center; margin-top: 1.6rem; }
+
+    /* workshop */
+    .workshop { background: #fff; padding-top: 0; }
+    .workshop-card {
+      display: grid; gap: 1rem; align-items: center;
+      background: #eefaf8; border: 2px dashed var(--teal); border-radius: 1.6rem; padding: 1.2rem;
+    }
+    .workshop-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1.1rem; }
+    .workshop-card h2 { font-size: clamp(1.8rem, 5.5vw, 2.5rem); margin: 0 0 .4rem; }
+    .workshop-card p { margin: 0 0 1rem; color: var(--ink-soft); }
+
+    /* visit */
+    .visit { background: linear-gradient(180deg, #ffffff, #FFF9E8); }
+    .visit-grid { display: grid; gap: 1.4rem; }
+    .info-list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .7rem; }
+    .info-list li { display: grid; grid-template-columns: 2.8rem 1fr; gap: .8rem; align-items: start; background: #fff; border-radius: 1.1rem; padding: .85rem .95rem; box-shadow: 0 6px 18px rgba(44,50,76,.06); }
+    .ico { width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--orange-dark); }
+    .ico svg { width: 1.4rem; height: 1.4rem; }
+    .info-list strong { display: block; font-family: var(--display); font-size: 1.2rem; line-height: 1.1; margin-bottom: .15rem; }
+    .info-list span, .info-list a { color: var(--ink-soft); text-decoration: none; }
+    .info-list a:hover { color: var(--orange); text-decoration: underline; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .map-frame { border-radius: 1.4rem; overflow: hidden; box-shadow: var(--shadow); background: #eee; min-height: 16rem; }
+    .map-frame iframe { display: block; width: 100%; height: 18rem; border: 0; }
+
+    /* footer */
+    .site-footer { background: var(--cream); color: var(--ink); padding: 2.2rem 0 6.5rem; text-align: center; }
+    .site-footer img.logo { width: 9rem; margin: 0 auto .8rem; }
+    .site-footer p { margin: .3rem 0; color: var(--ink-soft); font-size: .95rem; }
+    .site-footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .6rem; }
+    .site-footer .links a { font-weight: 600; text-decoration: none; }
+    .foot-strip { background: var(--orange); color: #fff; text-align: center; font-size: .85rem; padding: .55rem 1rem; }
+
+    /* sticky bars */
+    .sticky-mobile {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      display: grid; grid-template-columns: 1fr auto; gap: .6rem;
+      padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.97); box-shadow: 0 -6px 20px rgba(44,50,76,.12);
+    }
+    .sticky-mobile .btn { width: 100%; }
+    .sticky-mobile .call { width: 3.25rem; padding: 0; background: #fff; border-color: var(--teal); color: var(--teal-ink); }
+    .float-wa {
+      display: none; position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 45;
+      align-items: center; gap: .6rem; text-decoration: none;
+    }
+    .float-wa .bubble {
+      background: #fff; color: var(--ink); font-family: var(--display); font-size: 1.15rem;
+      padding: .45rem .95rem .4rem; border-radius: 999px; border: 2px solid var(--orange);
+      box-shadow: 0 8px 20px rgba(44,50,76,.15);
+    }
+    .float-wa .wa-circle { width: 3.8rem; height: 3.8rem; border-radius: 50%; background: var(--wa); display: grid; place-items: center; color: #fff; box-shadow: 0 10px 24px rgba(37,211,102,.4); }
+    .float-wa .wa-circle svg { width: 2.1rem; height: 2.1rem; }
+
+    /* ---------- tablet / desktop ---------- */
+    @media (min-width: 640px) {
+      .hero-actions .btn { flex: 0 0 auto; }
+      .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+      .benefit { padding: .9rem .9rem 1.3rem; }
+      .benefit img { aspect-ratio: 4 / 3; }
+      .prog-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+      .step-grid { grid-template-columns: repeat(3, 1fr); }
+      .gal-grid { grid-template-columns: repeat(4, 1fr); }
+      .workshop-card { grid-template-columns: .9fr 1.1fr; padding: 1.4rem; }
+    }
+
+    @media (min-width: 900px) {
+      .nav { display: flex; }
+      .header-cta { display: inline-flex; }
+      .brand img { width: 9rem; }
+      .site-header .wrap { min-height: 5.4rem; }
+
+      .hero { background: #FFF9E8; }
+      .hero .wrap { display: grid; grid-template-columns: 1.02fr .98fr; gap: 3rem; align-items: center; padding: 3.2rem 0 4rem; width: min(var(--wrap), calc(100% - 2.25rem)); }
+      .hero-copy { width: auto; margin: 0; }
+      .hero-photo { order: 2; }
+      .hero-photo img:not(.hero-badge) { aspect-ratio: 5 / 4.3; border-radius: 2.2rem; box-shadow: var(--shadow); object-position: 60% 45%; }
+      .hero-photo::after { display: none; }
+      .hero-badge { right: -1.4rem; bottom: -1.6rem; width: 7.6rem; height: 7.6rem; }
+      .hero-copy { padding: 0; }
+
+      .section { padding: 4.5rem 0; }
+      .trial-grid { grid-template-columns: 1.3fr .7fr; }
+      .trial-art { justify-content: flex-end; }
+      .trial-art img { width: 22rem; }
+      .visit-grid { grid-template-columns: .95fr 1.05fr; gap: 2.2rem; align-items: stretch; }
+      .map-frame iframe { height: 100%; min-height: 26rem; }
+
+      .sticky-mobile { display: none; }
+      .float-wa { display: inline-flex; }
+      .site-footer { padding-bottom: 2.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+    @media (max-width: 899px) {
+      .hero-actions { display: none; }
+      .hero-copy { padding-bottom: 1.4rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "MY Craft Studio Rimbayu",
+    "description": "Kids' craft studio at Eco Sanctuary, Bandar Rimbayu, in the MY Art Studio group.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "17-1 Jalan Eco Sanctuary 8/1B",
+      "addressLocality": "Bandar Rimbayu, Telok Panglima Garang",
+      "postalCode": "42500",
+      "addressRegion": "Selangor",
+      "addressCountry": "MY"
+    },
+    "telephone": "+60108720627",
+    "sameAs": "https://www.facebook.com/mycraftstudiorimbayu",
+    "parentOrganization": { "@type": "Organization", "name": "MY Art Studio", "url": "https://www.myartstudio.com.my/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="MY Craft Studio Rimbayu">
+        <img src="assets/img/logo-art-craft.webp" width="640" height="304" alt="MY Art Studio and MY Craft Studio logos">
+        <span class="outlet"><b>Rimbayu</b><span>Eco Sanctuary</span></span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#programmes">Programmes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#how">How to Book</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <a class="btn btn-orange btn-sm header-cta" data-wa="trial" href="#trial">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        Book a Free Trial
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+
+        <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Kids' craft studio · Eco Sanctuary, Rimbayu</p>
+          <h1>Where little hands make <span class="hl">big, happy creations</span></h1>
+          <p class="lede">Fun, hands-on craft classes for children aged 3 to 12, from the MY Art Studio group. Come try a <strong>free trial class</strong> and watch your child light up.</p>
+          <div class="hero-actions">
+            <a class="btn btn-orange hero-cta" data-wa="trial" href="#trial">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+              Book a Free Trial on WhatsApp
+            </a>
+          </div>
+          <ul class="trust">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free trial class</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ages 3–12</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>MY Art Studio group</li>
+          </ul>
+        </div>            <div class="hero-photo">
+          <img src="assets/img/hero-800.webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w" sizes="(min-width: 900px) 46vw, 100vw" width="1200" height="960" alt="Two young children in MY Craft Studio aprons busy with a hands-on craft activity" fetchpriority="high">
+          <img class="hero-badge" src="assets/img/logo-craft.webp" width="360" height="360" alt="MY Craft Studio logo">
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section benefits" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Why parents love MY Craft Studio</p>
+          <h2>More than a craft class</h2>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit">
+            <img src="assets/img/messy-play.webp" width="1000" height="800" alt="Toddlers exploring kinetic sand and small animal figures in sensory play" loading="lazy">
+            <div>
+              <h3>Hands-on sensory fun</h3>
+              <p>Messy play, textures and themed crafts that keep little ones curious.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <img src="assets/img/prog-csp.webp" width="1000" height="667" alt="A smiling teacher guiding a young child through a craft project" loading="lazy">
+            <div>
+              <h3>Caring, patient teachers</h3>
+              <p>Children get gentle guidance while they create in their own way.</p>
+            </div>
+          </article>
+          <article class="benefit">
+            <img class="pos-mid" src="assets/img/gal-10.webp" width="800" height="1000" alt="A teacher and a girl smiling while holding up a craft they made together" loading="lazy">
+            <div>
+              <h3>Confidence that grows</h3>
+              <p>Fine motor skills, imagination and pride in every finished piece.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section class="section programmes" id="programmes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Our programmes</p>
+          <h2>A programme for <span class="hl">every age</span></h2>
+          <p>Three MY Craft Studio programmes, made for different stages of growing up.</p>
+        </div>
+        <div class="prog-grid">
+          <article class="prog">
+            <div class="prog-media"><img src="assets/img/prog-csp.webp" width="1000" height="667" alt="Teacher and toddler doing a craft together at a table" loading="lazy"></div>
+            <div class="prog-body">
+              <h3>Craftessori Sensory Play (CSP)</h3>
+              <span class="pill">Ages 3–4</span>
+              <p>Sensory-themed crafts, from ocean life to outer space, with messy play and lots of exploring.</p>
+              <a class="btn btn-sm" data-wa="csp" href="#programmes">Ask about CSP</a>
+            </div>
+          </article>
+          <article class="prog">
+            <div class="prog-media"><img src="assets/img/prog-nac.webp" width="1000" height="667" alt="A smiling girl with curly hair making a paper chef craft" loading="lazy"></div>
+            <div class="prog-body">
+              <h3>Nursery Art Course (NAC)</h3>
+              <span class="pill">Ages 3–7</span>
+              <p>A playful start to art and craft: colours, textures and self-expression through Montessori-guided activities.</p>
+              <a class="btn btn-sm" data-wa="nac" href="#programmes">Ask about NAC</a>
+            </div>
+          </article>
+          <article class="prog">
+            <div class="prog-media"><img src="assets/img/prog-mcc.webp" width="1000" height="667" alt="A girl in a pilot-style uniform drawing at a desk" loading="lazy"></div>
+            <div class="prog-body">
+              <h3>Multicultural Craft Course (MCC)</h3>
+              <span class="pill">Ages 8–12</span>
+              <p>A global craft adventure: famous crafts from around the world and their very own Travelling Craft Passport.</p>
+              <a class="btn btn-sm" data-wa="mcc" href="#programmes">Ask about MCC</a>
+            </div>
+          </article>
+        </div>
+        <p class="prog-note">Not sure which one fits? Send us your child's age on WhatsApp and we'll help.</p>
+      </div>
+    </section>
+
+    <!-- FREE TRIAL BAND -->
+    <section class="section trial" id="trial">
+      <div class="wrap trial-grid">
+        <div>
+          <h2>Try a free trial class!</h2>
+          <p>Let your child experience a class first. Message us on WhatsApp and we'll arrange a trial session that suits your family.</p>
+          <a class="btn" data-wa="trial" href="#trial">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            Book a Free Trial on WhatsApp
+          </a>
+        </div>
+        <div class="trial-art">
+          <img src="assets/img/mascots.webp" width="700" height="460" alt="Sunny and Mochi, the MY Art Studio and MY Craft Studio mascots" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Creative moments</p>
+          <h2>Look what our <span class="hl">little creators</span> make</h2>
+        </div>
+        <div class="gal-grid">
+          <figure><img class="pos-top" src="assets/img/classroom.webp" width="1000" height="1250" alt="Teacher reading a picture book to children seated around a craft table" loading="lazy"><figcaption>Story time</figcaption></figure>
+          <figure><img src="assets/img/gal-4.webp" width="800" height="800" alt="Red dragon craft with gold horns" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-3.webp" width="800" height="800" alt="Colourful butterfly craft with googly eyes" loading="lazy"></figure>
+          <figure><img class="pos-top" src="assets/img/gal-9.webp" width="800" height="999" alt="Teacher helping a young boy with a painting" loading="lazy"><figcaption>Guided by our teachers</figcaption></figure>
+          <figure><img src="assets/img/gal-2.webp" width="800" height="800" alt="Green crocodile craft with moving parts" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-5.webp" width="800" height="800" alt="Tree stump craft with a little green creature" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-7.webp" width="800" height="800" alt="Pirate piggy bank craft in a boat" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-6.webp" width="800" height="800" alt="Colourful carnival masks" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-1.webp" width="800" height="800" alt="Green plush monster craft with googly eyes" loading="lazy"></figure>
+          <figure><img src="assets/img/gal-8.webp" width="800" height="800" alt="Blue framed shadow-box craft" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO BOOK -->
+    <section class="section steps" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Easy as 1-2-3</p>
+          <h2>How to book a <span class="hl">free trial</span></h2>
+        </div>
+        <div class="step-grid">
+          <div class="step"><div class="n">1</div><h3>WhatsApp us</h3><p>Tap any WhatsApp button. Your message is ready to send.</p></div>
+          <div class="step"><div class="n">2</div><h3>Tell us your child's age</h3><p>We'll suggest the programme and a trial time that fits.</p></div>
+          <div class="step"><div class="n">3</div><h3>Come and create!</h3><p>Visit us at Eco Sanctuary for your child's free trial class.</p></div>
+        </div>
+        <div class="steps-cta">
+          <a class="btn btn-orange" data-wa="trial" href="#how">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            Book a Free Trial on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOP -->
+    <section class="section workshop" id="workshop">
+      <div class="wrap">
+        <div class="workshop-card">
+          <img class="pos-mid" src="assets/img/kid-craft.webp" width="1000" height="1250" alt="A boy in a yellow MY Craft Studio polo making a colourful craft at a table" loading="lazy">
+          <div>
+            <p class="kicker">School holidays</p>
+            <h2>School-holiday craft workshops</h2>
+            <p>Looking for a fun holiday activity? Ask us on WhatsApp for upcoming workshop dates, times and fees.</p>
+            <a class="btn btn-outline" data-wa="workshop" href="#workshop">Ask about workshops</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section visit" id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Find us</p>
+          <h2>Visit MY Craft Studio <span class="hl">Rimbayu</span></h2>
+        </div>
+        <div class="visit-grid">
+          <div>
+            <ul class="info-list">
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <div><strong>Address</strong><span>17-1 Jalan Eco Sanctuary 8/1B, Bandar Rimbayu, 42500 Telok Panglima Garang, Selangor</span></div>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
+                <div><strong>WhatsApp</strong><a data-wa="trial" href="#visit">010-872 0627</a></div>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+                <div><strong>Call</strong><a href="tel:+60108720627">010-872 0627</a></div>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><strong>Opening hours</strong><a data-wa="hours" href="#visit">Ask us on WhatsApp</a></div>
+              </li>
+              <li>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                <div><strong>Class fees</strong><a data-wa="fees" href="#visit">Ask us on WhatsApp</a></div>
+              </li>
+            </ul>
+            <div class="visit-actions">
+              <a class="btn btn-orange" data-wa="trial" href="#visit">Book a Free Trial</a>
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=MY%20Craft%20Studio%2C%2017-1%20Jalan%20Eco%20Sanctuary%208%2F1B%2C%20Bandar%20Rimbayu" target="_blank" rel="noopener">Get directions</a>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe title="Map showing MY Craft Studio Rimbayu, 17-1 Jalan Eco Sanctuary 8/1B, Bandar Rimbayu" src="https://maps.google.com/maps?q=17-1%20Jalan%20Eco%20Sanctuary%208%2F1B%2C%20Bandar%20Rimbayu%2C%20Selangor%2C%20Malaysia&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img class="logo" src="assets/img/logo-art-craft.webp" width="640" height="304" alt="MY Art Studio and MY Craft Studio logos" loading="lazy">
+      <p><strong>MY Craft Studio Rimbayu</strong> · Eco Sanctuary · Part of the MY Art Studio group</p>
+      <div class="links">
+        <a href="https://www.facebook.com/mycraftstudiorimbayu" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.myartstudio.com.my/my-craft/" target="_blank" rel="noopener">MY Craft Studio programmes</a>
+        <a data-wa="trial" href="#main">WhatsApp 010-872 0627</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- sticky mobile bar -->
+  <div class="sticky-mobile">
+    <a class="btn btn-orange" data-wa="trial" href="#main">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+      Book a Free Trial on WhatsApp
+    </a>
+    <a class="btn call" href="tel:+60108720627" aria-label="Call 010-872 0627">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </div>
+
+  <!-- floating desktop WhatsApp -->
+  <a class="float-wa" data-wa="trial" href="#main" aria-label="Chat with us on WhatsApp">
+    <span class="bubble">Chat with us!</span>
+    <span class="wa-circle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></span>
+  </a>
+
+  <script>
+    (function () {
+      var WHATSAPP_NUMBER = "60108720627";
+      var messages = {
+        trial: "Hi MY Craft Studio Rimbayu! I'd like to book a free trial class for my child.",
+        csp: "Hi MY Craft Studio Rimbayu! I'd like to know more about Craftessori Sensory Play (CSP) for ages 3–4.",
+        nac: "Hi MY Craft Studio Rimbayu! I'd like to know more about Nursery Art Course (NAC) for ages 3–7.",
+        mcc: "Hi MY Craft Studio Rimbayu! I'd like to know more about Multicultural Craft Course (MCC) for ages 8–12.",
+        workshop: "Hi MY Craft Studio Rimbayu! I'd like to know about your school-holiday craft workshops.",
+        hours: "Hi MY Craft Studio Rimbayu! What are your opening hours?",
+        fees: "Hi MY Craft Studio Rimbayu! Could you share your class fees?"
+      };
+      document.querySelectorAll("[data-wa]").forEach(function (el) {
+        var key = el.getAttribute("data-wa") || "trial";
+        el.setAttribute("href", "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(messages[key] || messages.trial));
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener");
+      });
+    })();
+  </script>
+</body>
+</html>
