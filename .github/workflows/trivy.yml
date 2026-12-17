@@ -1,0 +1,48 @@
+# Scan the repository for leaked secrets and vulnerable dependencies.
+#
+# Trivy is installed from the pinned v0.77.0 release archive and rejected
+# unless its SHA-256 matches. Do not replace this job with
+# aquasecurity/trivy-action or aquasecurity/setup-trivy: those tags were
+# rewritten in CVE-2026-33634 (March 2026).
+
+name: Trivy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Filesystem scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Trivy v0.77.0
+        run: |
+          set -euo pipefail
+          install_dir="${RUNNER_TEMP}/trivy"
+          archive="${install_dir}/trivy_0.77.0_Linux-64bit.tar.gz"
+          mkdir -p "${install_dir}"
+          curl -fsSL -o "${archive}" \
+            "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz"
+          printf '%s  %s\n' \
+            "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6" \
+            "${archive}" | sha256sum -c - || exit 1
+          tar -xzf "${archive}" -C "${install_dir}" trivy
+          rm -f "${archive}"
+          test -x "${install_dir}/trivy"
+
+      - name: Scan filesystem
+        run: |
+          "$RUNNER_TEMP/trivy/trivy" fs --scanners secret,vuln --severity HIGH,CRITICAL --exit-code 1 .
