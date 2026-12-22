@@ -1,0 +1,291 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pasang Odoo Community guna Docker Compose di VPS Ubuntu: PostgreSQL, fail konfigurasi, terowong SSH, kunci Database Manager, HTTPS dan backup.">
+<link rel="canonical" href="https://kaneberry.github.io/siap-pasang-guides/ms/odoo/">
+<link rel="alternate" hreflang="ms" href="https://kaneberry.github.io/siap-pasang-guides/ms/odoo/">
+<link rel="alternate" hreflang="id" href="https://kaneberry.github.io/siap-pasang-guides/id/odoo/">
+<link rel="alternate" hreflang="x-default" href="https://kaneberry.github.io/siap-pasang-guides/">
+<title>Odoo Docker Compose: Cara Pasang di VPS Ubuntu · SiapPasang</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
+pre{background:#0f172a;color:#e2e8f0;padding:1rem;overflow:auto;border-radius:8px}code{font-size:.92em}
+blockquote{border-left:4px solid #7c3aed;background:#f5f3ff;margin:1rem 0;padding:.5rem 1rem;border-radius:6px}
+table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:.35rem .6rem}.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}a{overflow-wrap:anywhere}
+nav a{margin-right:1rem}</style></head><body>
+<nav><a href="/siap-pasang-guides/">🏠</a><a href="/siap-pasang-guides/ms/">BM</a><a href="/siap-pasang-guides/id/">ID</a><a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Pendedahan</a></nav>
+<p>🌐 Baca dalam <a href="/siap-pasang-guides/id/odoo/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/siap-pasang-guides/ms/">← Semua panduan (Bahasa Melayu)</a></p>
+<p>Diuji pada Ubuntu 24.04 dan 22.04 dengan Docker Compose, <code>odoo:19.0</code> dan <code>postgres:16</code>.</p>
+<p>Langkah di bawah mengikuti imej Docker rasmi Odoo dan dokumentasi rasmi Odoo "Deployment" (dibaca 15 Dis 2026). Sahkan pada VPS anda sebelum guna untuk production.</p>
+<h1 id="cara-pasang-odoo-community-guna-docker-compose">Cara pasang Odoo Community guna Docker Compose</h1>
+<h2 id="1-apa-itu-odoo-community">1. Apa itu Odoo Community?</h2>
+<p>Odoo ialah suite aplikasi perniagaan sumber terbuka (dahulu dikenali sebagai OpenERP), ditulis dalam Python dan dilesenkan di bawah LGPL. Ia merangkumi aplikasi seperti laman web/e-dagang, inventori, perakaunan dan pembuatan dalam satu sistem.</p>
+<p>Panduan ini hanya untuk <strong>Odoo Community</strong> (LGPL-3.0, boleh di-self-host). <strong>Odoo Enterprise</strong> ialah produk proprietari dan tidak diliputi di sini.</p>
+<p>Sesuai untuk: PKS yang mahu ERP sendiri di server sendiri.
+Repo rasmi: <a href="https://github.com/odoo/odoo">https://github.com/odoo/odoo</a> · Imej Docker rasmi: <a href="https://hub.docker.com/_/odoo">https://hub.docker.com/_/odoo</a></p>
+<p>💡 Jujur dulu: Odoo memerlukan pangkalan data PostgreSQL yang berasingan, jadi pemasangan ini ada <strong>dua</strong> bekas (container). Pengurus pangkalan data (Database Manager) Odoo boleh cipta, padam atau muat turun pangkalan data, jadi ia mesti dikunci sebelum server dibuka ke internet (lihat Seksyen 7).</p>
+<h2 id="2-prasyarat">2. Prasyarat</h2>
+<ul>
+<li>VPS dengan Ubuntu 24.04 atau 22.04 (64-bit) dan akses sudo.</li>
+<li>Docker Engine dengan plugin Docker Compose (arahan <code>docker compose</code>), dipasang dalam Seksyen 4.</li>
+<li>Nama domain jika mahu HTTPS (Seksyen 8).</li>
+<li>Port: Odoo mendengar pada port <strong>8069</strong>. Jangan buka port PostgreSQL (5432) ke internet.</li>
+</ul>
+<p><strong>Saiz VPS:</strong> dokumentasi rasmi tidak memberi keperluan RAM minimum yang mudah untuk imej Docker. Ia memberi anggaran untuk mod produksi: kira-kira 1 worker bagi setiap 6 pengguna serentak, worker ringan ~150 MB RAM dan worker berat ~1 GB RAM.</p>
+<!-- VpsBox tool="odoo" lang="ms" -->
+<blockquote>
+<p><strong>📦 Saiz VPS (diukur 18 Dis 2026, <code>odoo:19.0</code> + <code>postgres:16</code> + Nginx, <code>docker stats</code>)</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>RAM</th>
+<th>vCPU</th>
+<th>Disk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum</td>
+<td>2 GB</td>
+<td>1–2</td>
+<td>20 GB SSD</td>
+</tr>
+<tr>
+<td>Disyorkan</td>
+<td>4 GB</td>
+<td>2</td>
+<td>25 GB+ SSD</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ukuran sebenar: semasa rehat, Odoo (lalai, <code>workers = 0</code>) ~80 MiB, PostgreSQL ~150 MiB, Nginx ~10 MiB (jumlah ~240 MiB). Semasa cipta pangkalan data baharu: Odoo puncak ~109 MiB, PostgreSQL puncak ~186 MiB. Dengan <code>workers = 2</code>: Odoo ~180–216 MiB. CPU puncak ~93% daripada satu teras semasa cipta pangkalan data. Disk: imej Odoo 2.24 GB + PostgreSQL 468 MB + Nginx 171 MB, volume pangkalan data ~72 MB selepas satu pangkalan data (22 MB setiap pangkalan data). Ini ukuran untuk pemasangan kecil yang baru dipasang, bukan ujian beban ramai pengguna. Dokumentasi rasmi Odoo menganggarkan worker ringan ~150 MB dan worker berat ~1 GB RAM.</em></p>
+<p>Pilihan penyedia (pautan rasmi): <a href="https://www.vultr.com/pricing/">Vultr</a> · <a href="https://www.digitalocean.com/products/droplets">DigitalOcean</a> · <a href="https://www.hostinger.com/vps-hosting">Hostinger VPS</a></p>
+<p>Untuk Odoo, <a href="https://clients.hostwinds.com/aff.php?aff=10617" rel="sponsored nofollow noopener" target="_blank">Hostwinds</a> Unmanaged SSD Cloud 3 (2 CPU, 4 GB RAM, 75 GB; tanpa sokongan teknikal) berharga USD 18.99 sebulan, sepadan saiz disyorkan; SSD Cloud 2 (1 CPU, 2 GB, 50 GB) berharga USD 9.99 sebulan, sepadan saiz minimum (harga disemak 7 Dis 2026). Pelayan Hostwinds hanya terletak di AS dan Eropah (Seattle, Dallas, Amsterdam), jadi kependaman (latency) dari Malaysia mungkin lebih tinggi.<br><small><a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Pautan afiliasi. Kami mungkin menerima komisen, tanpa kos tambahan kepada anda.</a></small></p>
+<p>Harga berubah — semak harga semasa di laman rasmi. <strong>Atau guna mana-mana VPS / PC sendiri.</strong></p>
+<p><small>ℹ️ Pendedahan: Pautan dalam kotak ini akan menjadi pautan afiliasi apabila pautan afiliasi diaktifkan; kami mungkin dapat komisen tanpa kos tambahan kepada anda. Buat masa ini hanya pautan Hostwinds ialah pautan afiliasi yang aktif; pautan lain ialah pautan rasmi biasa. <a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Baca pendedahan penuh</a>.</small></p>
+</blockquote>
+<!-- /VpsBox -->
+<h2 id="3-pilih-versi">3. Pilih versi</h2>
+<ul>
+<li>Docker Hub (disemak 15 Dis 2026): tag <code>latest</code> menunjuk kepada <strong>Odoo 20.0</strong>. Tag <code>19.0</code> dan <code>18.0</code> juga masih dikemas kini.</li>
+<li>Keperluan PostgreSQL rasmi: <strong>Odoo 19 → PostgreSQL 13.0 atau lebih baharu</strong>; <strong>Odoo 20 → PostgreSQL 16.0 atau lebih baharu</strong>.</li>
+<li>Contoh compose rasmi dalam README imej masih menunjukkan <code>odoo:17.0</code> + <code>postgres:15</code>. Jangan guna <code>postgres:15</code> dengan Odoo 20.</li>
+<li>Cadangan: kunci versi utama, contoh <code>odoo:19.0</code> dengan <code>postgres:16</code> (PostgreSQL 16 memenuhi kedua-dua versi). Naik taraf antara versi utama Odoo ialah proses migrasi berasingan.</li>
+</ul>
+<h2 id="4-pasang-docker">4. Pasang Docker</h2>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+docker --version
+docker compose version
+</code></pre>
+<p>Jika anda log masuk sebagai pengguna biasa (bukan root), guna <code>sudo docker …</code>.</p>
+<h2 id="5-pasang-odoo-postgresql">5. Pasang Odoo + PostgreSQL</h2>
+<h3 id="51-folder-projek">5.1 Folder projek</h3>
+<pre><code class="language-bash">mkdir ~/odoo &amp;&amp; cd ~/odoo
+mkdir -p config addons
+</code></pre>
+<h3 id="52-kata-laluan-pangkalan-data">5.2 Kata laluan pangkalan data</h3>
+<pre><code class="language-bash">openssl rand -hex 24 &gt; odoo_pg_pass
+chmod 644 odoo_pg_pass   # BUKAN 600: pengguna odoo (uid 100) dalam bekas tidak boleh baca fail 600
+</code></pre>
+<p>Lindungi folder projek supaya pengguna lain di VPS tidak boleh baca: <code>chmod 700 ~/odoo</code>.</p>
+<h3 id="53-fail-konfigurasi-odoo">5.3 Fail konfigurasi Odoo</h3>
+<p>Salin templat konfigurasi rasmi imej Docker (<a href="https://github.com/odoo/docker">https://github.com/odoo/docker</a>, fail <code>19.0/odoo.conf</code>). Dalam templat itu, <code>admin_passwd</code> dikomen dengan nilai <code>admin</code>, dan <code>list_db = True</code>.</p>
+<p><code>config/odoo.conf</code>:</p>
+<pre><code class="language-ini">[options]
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+admin_passwd = TAMPAL_KATA_LALUAN_MASTER_RAWAK
+</code></pre>
+<p>Jana kata laluan master ikut cara dalam dokumentasi rasmi:</p>
+<pre><code class="language-bash">python3 -c 'import base64, os; print(base64.b64encode(os.urandom(24)).decode())'
+</code></pre>
+<pre><code class="language-bash">chmod 644 config/odoo.conf   # fail 600 juga gagal: Odoo tidak dapat baca konfigurasi
+</code></pre>
+<p>Amaran biasa dalam log: <code>invalid addons directory '/mnt/extra-addons', skipped</code> (folder <code>addons</code> kosong) — tidak berbahaya; buang baris itu jika tiada modul tambahan.</p>
+<h3 id="54-composeyaml">5.4 compose.yaml</h3>
+<p>Berdasarkan contoh ketiga dalam README imej Docker rasmi (volume bernama, konfigurasi sendiri, secret kata laluan), dengan versi dikunci dan port diikat ke localhost sahaja:</p>
+<pre><code class="language-yaml">services:
+  web:
+    image: odoo:19.0
+    depends_on:
+      - db
+    ports:
+      - &quot;127.0.0.1:8069:8069&quot;
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+    environment:
+      - PASSWORD_FILE=/run/secrets/postgresql_password
+    secrets:
+      - postgresql_password
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgresql_password
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+    secrets:
+      - postgresql_password
+volumes:
+  odoo-web-data:
+  odoo-db-data:
+secrets:
+  postgresql_password:
+    file: odoo_pg_pass
+</code></pre>
+<p>Nota: contoh rasmi menerbitkan <code>"8069:8069"</code> (terbuka pada semua antara muka). Panduan ini menggunakan <code>127.0.0.1:8069:8069</code> supaya Odoo hanya boleh dicapai dari VPS itu sendiri atau melalui reverse proxy.</p>
+<h3 id="55-hidupkan">5.5 Hidupkan</h3>
+<pre><code class="language-bash">sudo docker compose up -d
+sudo docker compose ps
+sudo docker compose logs -f web
+</code></pre>
+<h2 id="6-cipta-pangkalan-data-pertama-melalui-terowong-ssh">6. Cipta pangkalan data pertama (melalui terowong SSH)</h2>
+<p>Dari komputer anda:</p>
+<pre><code class="language-bash">ssh -L 8069:localhost:8069 user@IP_SERVER
+</code></pre>
+<p>Buka http://localhost:8069. Skrin cipta pangkalan data akan meminta <strong>Master Password</strong> — masukkan <code>admin_passwd</code> dari Seksyen 5.3.
+⚠️ <strong>Jangan tandakan data demo</strong> pada server yang akan dibuka ke internet. Dokumentasi rasmi menyatakan pangkalan data dengan data demo mengandungi login dan kata laluan lalai.
+Jangan guna <code>admin</code> sebagai login pentadbir, dan jangan guna kata laluan lalai.</p>
+<h2 id="7-kunci-pengurus-pangkalan-data">7. Kunci Pengurus Pangkalan Data</h2>
+<p>Dokumentasi rasmi mengesyorkan supaya Database Manager dimatikan untuk mana-mana sistem yang menghadap internet. Selepas pangkalan data dicipta, tetapkan dalam <code>config/odoo.conf</code>:</p>
+<pre><code class="language-ini">db_name = NAMA_PANGKALAN_DATA_ANDA
+list_db = False
+</code></pre>
+<pre><code class="language-bash">sudo docker compose restart web
+</code></pre>
+<h2 id="8-https-dengan-reverse-proxy">8. HTTPS dengan reverse proxy</h2>
+<p>Dokumentasi rasmi: Odoo menghantar maklumat log masuk dalam bentuk teks biasa, jadi pemasangan yang selamat mesti guna HTTPS, dan <code>proxy_mode = True</code> hanya apabila Odoo berada di belakang reverse proxy.</p>
+<p>Langkah di bawah menggunakan Nginx yang dipasang terus pada VPS (bukan dalam Docker), dengan konfigurasi contoh Nginx daripada dokumentasi rasmi Odoo 19.0 ("Deployment", bahagian HTTPS). Hanya <code>server_name</code> ditukar.</p>
+<ol>
+<li>Tambah <code>proxy_mode = True</code> dalam <code>config/odoo.conf</code>, kemudian <code>sudo docker compose restart web</code>.</li>
+<li>Dalam <code>~/odoo/compose.yaml</code>, tambah baris port 8072 di bawah baris 8069 (diperlukan jika anda menetapkan <code>workers</code> lebih daripada 0):</li>
+</ol>
+<pre><code class="language-yaml">    ports:
+      - &quot;127.0.0.1:8069:8069&quot;
+      - &quot;127.0.0.1:8072:8072&quot;
+</code></pre>
+<pre><code class="language-bash">sudo docker compose up -d
+</code></pre>
+<ol start="3">
+<li>Pasang Nginx dan sediakan sijil SSL untuk domain anda (contohnya Certbot / Let's Encrypt). Langkah <code>apt install nginx</code> dan Certbot ini tidak dijalankan dalam ujian. Halakan rekod DNS domain ke IP VPS dan buka port 80 dan 443.</li>
+</ol>
+<pre><code class="language-bash">sudo apt install -y nginx
+</code></pre>
+<ol start="4">
+<li>Simpan konfigurasi ini sebagai <code>/etc/nginx/sites-available/odoo.conf</code>, tukar <code>odoo.mycompany.com</code> kepada domain anda dan pastikan laluan sijil betul:</li>
+</ol>
+<pre><code class="language-nginx">#odoo server
+upstream odoo {
+  server 127.0.0.1:8069;
+}
+upstream odoochat {
+  server 127.0.0.1:8072;
+}
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  ''      close;
+}
+
+# http -&gt; https
+server {
+  listen 80;
+  server_name odoo.mycompany.com;
+  rewrite ^(.*) https://$host$1 permanent;
+}
+
+server {
+  listen 443 ssl;
+  server_name odoo.mycompany.com;
+  proxy_read_timeout 720s;
+  proxy_connect_timeout 720s;
+  proxy_send_timeout 720s;
+
+  # SSL parameters
+  ssl_certificate /etc/ssl/nginx/server.crt;
+  ssl_certificate_key /etc/ssl/nginx/server.key;
+  ssl_session_timeout 30m;
+  ssl_protocols TLSv1.2;
+  ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+  ssl_prefer_server_ciphers off;
+
+  # log
+  access_log /var/log/nginx/odoo.access.log;
+  error_log /var/log/nginx/odoo.error.log;
+
+  # Redirect websocket requests to odoo gevent port
+  location /websocket {
+    proxy_pass http://odoochat;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header X-Forwarded-Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Real-IP $remote_addr;
+
+    add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;;
+    proxy_cookie_flags session_id samesite=lax secure;  # requires nginx 1.19.8
+  }
+
+  # Redirect requests to odoo backend server
+  location / {
+    # Add Headers for odoo proxy mode
+    proxy_set_header X-Forwarded-Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_redirect off;
+    proxy_pass http://odoo;
+
+    add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;;
+    proxy_cookie_flags session_id samesite=lax secure;  # requires nginx 1.19.8
+  }
+
+  # common gzip
+  gzip_types text/css text/scss text/plain text/xml application/xml application/json application/javascript;
+  gzip on;
+}
+</code></pre>
+<ol start="5">
+<li>Aktifkan dan semak:</li>
+</ol>
+<pre><code class="language-bash">sudo ln -s /etc/nginx/sites-available/odoo.conf /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+</code></pre>
+<p>⚠️ <strong>Websocket dan <code>workers</code>:</strong> port 8072 hanya dibuka apabila Odoo berjalan dalam mod multi-worker (<code>workers</code> lebih daripada 0). Dengan tetapan lalai panduan ini (<code>workers = 0</code>), <code>/websocket</code> dilayan pada port 8069. Jika anda kekal dengan <code>workers = 0</code>, tukar baris <code>server 127.0.0.1:8072;</code> dalam <code>upstream odoochat</code> kepada <code>server 127.0.0.1:8069;</code>.</p>
+<p>⚠️ <strong>Belum diuji:</strong> sijil Let's Encrypt awam sebenar (cabaran ACME perlukan domain awam dan port 80 dari internet), pemasangan Nginx pada VPS Ubuntu sebenar (Nginx dijalankan sebagai bekas dengan <code>--network host</code>), Certbot, dan akses dari rangkaian luar.</p>
+<h2 id="9-backup-dan-kemas-kini">9. Backup dan kemas kini</h2>
+<ul>
+<li>Data ada dalam dua volume: <code>odoo-db-data</code> (PostgreSQL) dan <code>odoo-web-data</code> (fail/lampiran Odoo di <code>/var/lib/odoo</code>). Backup kedua-duanya.</li>
+</ul>
+<h3 id="backup-pangkalan-data">Backup pangkalan data</h3>
+<p>Jalankan dari folder projek (<code>~/odoo</code>). Gantikan <code>NAMA_PANGKALAN_DATA</code> dengan nama pangkalan data Odoo anda:</p>
+<pre><code class="language-bash">docker compose exec -T db pg_dump -U odoo -Fc NAMA_PANGKALAN_DATA &gt; backup.dump
+</code></pre>
+<h3 id="backup-fail-filestore">Backup fail (filestore)</h3>
+<p>Gantikan <code>NAMA_PROJEK</code> dengan nama projek Docker Compose anda (biasanya nama folder, <code>odoo</code>):</p>
+<pre><code class="language-bash">docker run --rm --user root -v NAMA_PROJEK_odoo-web-data:/data:ro -v &quot;$PWD&quot;:/backup --entrypoint tar odoo:19.0 czf /backup/filestore.tgz -C /data .
+</code></pre>
+<p>Simpan <code>backup.dump</code> dan <code>filestore.tgz</code> di tempat lain, contohnya komputer anda.</p>
+<p>Untuk memulihkan pangkalan data, cipta pangkalan data baharu dengan <code>createdb</code>, kemudian pulihkan dengan <code>pg_restore</code>. Pemulihan fail (filestore) dan naik taraf ke imej yang lebih baharu belum diuji.</p>
+<h3 id="kemas-kini">Kemas kini</h3>
+<ul>
+<li>Naik taraf dalam versi utama yang sama: tarik imej lebih baharu bagi versi yang sama. Naik taraf antara versi utama memerlukan skrip migrasi (lihat <a href="https://upgrade.odoo.com">https://upgrade.odoo.com</a> atau <a href="https://github.com/OCA/OpenUpgrade">https://github.com/OCA/OpenUpgrade</a>).</li>
+</ul>
+<pre><code class="language-bash">sudo docker compose pull
+sudo docker compose up -d
+</code></pre>
+<h2 id="10-sumber">10. Sumber</h2>
+<ul>
+<li>README imej Docker rasmi Odoo: <a href="https://github.com/docker-library/docs/blob/master/odoo/README.md">https://github.com/docker-library/docs/blob/master/odoo/README.md</a> (dibaca 15 Dis 2026)</li>
+<li>Templat konfigurasi imej: <a href="https://github.com/odoo/docker/blob/master/19.0/odoo.conf">https://github.com/odoo/docker/blob/master/19.0/odoo.conf</a> (dibaca 15 Dis 2026)</li>
+<li>Odoo 19.0 Deployment: <a href="https://www.odoo.com/documentation/19.0/administration/on_premise/deploy.html">https://www.odoo.com/documentation/19.0/administration/on_premise/deploy.html</a> (dibaca 15 Dis 2026)</li>
+<li>Keperluan PostgreSQL: <a href="https://www.odoo.com/documentation/19.0/administration/on_premise/source.html">https://www.odoo.com/documentation/19.0/administration/on_premise/source.html</a> dan <a href="https://www.odoo.com/documentation/20.0/administration/on_premise/source.html">https://www.odoo.com/documentation/20.0/administration/on_premise/source.html</a> (dibaca 15 Dis 2026)</li>
+<li>Tag Docker Hub: <a href="https://hub.docker.com/_/odoo/tags">https://hub.docker.com/_/odoo/tags</a> (dibaca 15 Dis 2026)</li>
+</ul>
+<hr />
+<p>🌐 Baca dalam <a href="/siap-pasang-guides/id/odoo/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/siap-pasang-guides/ms/">← Semua panduan (Bahasa Melayu)</a></p>
+<p><a href="/siap-pasang-guides/ms/pendedahan-afiliasi/">Pendedahan Afiliasi</a> · <a href="/siap-pasang-guides/ms/penafian/">Penafian</a> · <a href="/siap-pasang-guides/ms/privasi/">Privasi</a></p></body></html>
