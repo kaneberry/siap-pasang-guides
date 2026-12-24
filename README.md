@@ -1,6 +1,6 @@
 # SiapPasang
 
-Self-hosted install guides for five open-source tools, in Bahasa Malaysia and Bahasa Indonesia.
+Self-hosted install guides for six open-source tools, in Bahasa Malaysia and Bahasa Indonesia.
 
 ## Bahasa Malaysia
 
@@ -13,6 +13,7 @@ Panduan langkah demi langkah untuk pasang alat sumber terbuka guna Docker Compos
 - [Dify](https://kaneberry.github.io/siap-pasang-guides/ms/dify/)
 - [Immich](https://kaneberry.github.io/siap-pasang-guides/ms/immich/)
 - [Uptime Kuma](https://kaneberry.github.io/siap-pasang-guides/ms/uptime-kuma/)
+- [Odoo](https://kaneberry.github.io/siap-pasang-guides/ms/odoo/)
 
 [Pendedahan](https://kaneberry.github.io/siap-pasang-guides/ms/pendedahan-afiliasi/) · [Penafian](https://kaneberry.github.io/siap-pasang-guides/ms/penafian/) · [Privasi](https://kaneberry.github.io/siap-pasang-guides/ms/privasi/)
 
@@ -27,6 +28,7 @@ Panduan langkah demi langkah untuk menginstal perangkat sumber terbuka pakai Doc
 - [Dify](https://kaneberry.github.io/siap-pasang-guides/id/dify/)
 - [Immich](https://kaneberry.github.io/siap-pasang-guides/id/immich/)
 - [Uptime Kuma](https://kaneberry.github.io/siap-pasang-guides/id/uptime-kuma/)
+- [Odoo](https://kaneberry.github.io/siap-pasang-guides/id/odoo/)
 
 [Pengungkapan](https://kaneberry.github.io/siap-pasang-guides/id/pengungkapan-afiliasi/) · [Penafian](https://kaneberry.github.io/siap-pasang-guides/id/penafian/) · [Privasi](https://kaneberry.github.io/siap-pasang-guides/id/privasi/)
 

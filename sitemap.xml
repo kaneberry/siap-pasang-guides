@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/ms/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/id/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/ms/n8n/</loc>
@@ -53,12 +53,20 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://kaneberry.github.io/siap-pasang-guides/ms/odoo/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://kaneberry.github.io/siap-pasang-guides/id/odoo/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/ms/pendedahan-afiliasi/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/id/pengungkapan-afiliasi/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://kaneberry.github.io/siap-pasang-guides/ms/penafian/</loc>
